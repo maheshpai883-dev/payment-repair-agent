@@ -140,6 +140,10 @@ if __name__ == "__main__":
         )
         print(f"Round {round_num + 1}: stop_reason = {response.stop_reason}")
 
+        if response.stop_reason == "max_tokens":
+            print("⚠️ Response cut off: hit max_tokens. Answer is incomplete.")
+            break
+        
         messages.append({"role":"assistant", "content":response.content})
 
         if response.stop_reason != "tool_use":
